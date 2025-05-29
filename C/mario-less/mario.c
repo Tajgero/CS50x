@@ -15,7 +15,7 @@ int main(void)
     printf("\n");
 }
 
-
+// Ask for proper input
 int get_positive_int(void)
 {
     int height;
