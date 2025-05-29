@@ -46,11 +46,11 @@ int get_positive_int(void)
     do
     {
         height = get_int("Insert height of a Pyramid: \n");
-        if (height < 1)
+        if (height < 1 || height > 8)
         {
             printf("Improper height of a Pyramid in input\n\n");
         }
     }
-    while (height < 1);
+    while (height < 1 || height > 8);
     return height;
 }
