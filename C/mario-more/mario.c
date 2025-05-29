@@ -29,7 +29,7 @@ void print_row(int bricks, int spaces)
     // Print bricks
     for (int i = 0; i < bricks; i++)
     {
-        printf("#  "); // 2 spaces for pyramid
+        printf("#");
     }
     printf("\n");
 }
