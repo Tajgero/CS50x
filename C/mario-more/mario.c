@@ -34,7 +34,14 @@ void print_row(int bricks, int spaces)
 
     // 2 spaces for gap
     printf("  ");
-    printf("*");
+
+    // Print bricks
+    for (int i = 0; i < bricks; i++)
+    {
+        printf("#");
+    }
+
+    // Make another row
     printf("\n");
 }
 
