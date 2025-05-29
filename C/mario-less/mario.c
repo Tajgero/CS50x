@@ -3,7 +3,7 @@
 
 // Placeholders
 int get_positive_int(void);
-void print_row(int bricks);
+void print_row(int bricks, int spaces);
 
 
 // Main function
@@ -24,7 +24,7 @@ void print_row(int bricks, int spaces)
     for (int i = 0; i < bricks; i++)
     {
         // Print spaces (right-align) bricks dependent
-        for (int i = spaces; i > 0; i--)
+        for (int x = spaces; x > 0; x--)
         {
             printf(" ");
         }
