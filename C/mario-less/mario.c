@@ -9,7 +9,7 @@ void print_row(int bricks);
 int main(void)
 {
     int height = get_positive_int();
-    for (i = 0; i < height; i++)
+    for (int i = 0; i < height; i++)
     {
         print_row(height);
     }
