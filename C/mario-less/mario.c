@@ -12,8 +12,7 @@ int main(void)
     int height = get_positive_int();
     for (int i = 0; i < height; i++)
     {
-        print_row(i);
-        printf("\n");
+        print_row(i + 1);
     }
 }
 
@@ -24,7 +23,9 @@ void print_row(int bricks)
     for (int i = 0; i < bricks; i++)
     {
         printf("#");
+
     }
+    printf("\n");
 }
 
 
