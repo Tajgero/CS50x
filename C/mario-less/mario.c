@@ -20,15 +20,15 @@ int main(void)
 // Prints many bricks on each row
 void print_row(int bricks)
 {
-    // Print spaces (right-align)
-    for (int i = bricks; i > 0; i--)
-    {
-        printf(" ");
-    }
 
     // Print bricks
     for (int i = 0; i < bricks; i++)
     {
+        // Print spaces (right-align) bricks dependent
+        for (int i = bricks; i > 0; i--)
+        {
+            printf(" ");
+        }
         printf("#");
     }
     printf("\n");
