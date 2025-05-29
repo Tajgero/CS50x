@@ -21,7 +21,7 @@ int main(void)
 void print_row(int bricks, int spaces)
 {
     // Print spaces (right-align) bricks dependent
-    for (int i = height; i > 0; i--)
+    for (int i = spaces; i > 0; i--)
     {
         printf(" ");
     }
