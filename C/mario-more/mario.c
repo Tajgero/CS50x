@@ -31,10 +31,12 @@ void print_row(int bricks, int spaces)
     {
         printf("#");
     }
+
+    // 2 spaces for gap
+    printf("  ");
+    printf("*");
     printf("\n");
 }
-
-
 
 
 
