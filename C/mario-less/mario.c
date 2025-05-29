@@ -12,7 +12,7 @@ int main(void)
     int height = get_positive_int();
     for (int i = 0; i < height; i++)
     {
-        print_row(i + 1, height);
+        print_row(i + 1, height - i); // Without i it is constant spaces in every row
     }
 }
 
@@ -21,7 +21,7 @@ int main(void)
 void print_row(int bricks, int spaces)
 {
     // Print spaces (right-align) bricks dependent
-    for (int i = spaces; i > 0; i--)
+    for (int i = spaces; i > 1; i--)
     {
         printf(" ");
     }
