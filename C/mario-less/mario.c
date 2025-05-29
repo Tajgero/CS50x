@@ -9,20 +9,17 @@ void print_row(int bricks);
 int main(void)
 {
     int height = get_positive_int();
-
-
-    for (int i = 0; i < height; i++)
-    {
-        printf("#");
-    }
-    printf("\n");
+    print_row(height);
 }
 
 
 // Prints many bricks on each row
 void print_row(int bricks)
 {
-    
+    for (int i = 0; i < bricks; i++)
+    {
+        printf("#");
+    }
 }
 
 
