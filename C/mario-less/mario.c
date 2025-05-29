@@ -1,7 +1,7 @@
 #include <cs50.h>
 #include <stdio.h>
 
-int get_positive_int(void)
+int get_positive_int(void);
 
 int main(void)
 {
@@ -12,7 +12,7 @@ int main(void)
     {
         printf("#");
     }
-    printf("\n")
+    printf("\n");
 }
 
 
