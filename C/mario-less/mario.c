@@ -8,7 +8,7 @@ int main(void)
     int height = get_positive_int();
 
 
-    for (int i = 0; i < times; i++)
+    for (int i = 0; i < height; i++)
     {
         printf("#");
     }
