@@ -1,7 +1,10 @@
 #include <cs50.h>
 #include <stdio.h>
 
+// Placeholders
 int get_positive_int(void);
+void print_row(int bricks);
+
 
 int main(void)
 {
@@ -14,6 +17,14 @@ int main(void)
     }
     printf("\n");
 }
+
+
+// Prints many bricks on each row
+void print_row(int bricks)
+{
+    
+}
+
 
 // Ask for proper input
 int get_positive_int(void)
