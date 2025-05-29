@@ -12,7 +12,6 @@ int main(void)
     int height = get_positive_int();
     for (int i = 0; i < height; i++)
     {
-        
         print_row(i + 1);
     }
 }
