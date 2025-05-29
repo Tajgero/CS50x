@@ -12,20 +12,23 @@ int main(void)
     int height = get_positive_int();
     for (int i = 0; i < height; i++)
     {
-        print_spaces(height - i + 1)
         print_row(i + 1);
     }
 }
 
 
 // Prints many bricks on each row
-void print_row(int bricks, int spaces)
+void print_row(int bricks)
 {
+    // Print spaces (right-align)
+    for (int i = bricks; i > 0; i--)
+    {
+        printf(" ");
+    }
+
+    // Print bricks
     for (int i = 0; i < bricks; i++)
     {
-        // Print spaces (right-align)
-        
-        // Print bricks
         printf("#");
     }
     printf("\n");
