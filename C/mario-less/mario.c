@@ -28,6 +28,10 @@ void print_row(int bricks)
 }
 
 
+
+
+
+
 // Ask for proper input
 int get_positive_int(void)
 {
