@@ -1,4 +1,5 @@
 #include <cs50.h>
+#include <math.h>
 #include <stdio.h>
 
 // Placeholders
@@ -9,9 +10,9 @@ int main(void)
 {
     long card = get_positive_long();
 
-    for (i = 0; ; i * 10)
+    for (i = 0; i < card; i++)
     {
-
+        i
     }
 
     printf("%li\n", (card % 1000) / 100);
