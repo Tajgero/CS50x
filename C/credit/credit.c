@@ -9,6 +9,7 @@ int main(void)
 {
     long card = get_positive_long();
 
+    printf("%li\n", (card % 100) / );
 
     printf("AMEX\n");
     printf("MASTERCARD\n");
@@ -23,7 +24,7 @@ long get_positive_long(void)
     long i;
     do
     {
-        i = get_long("Card number: \n");
+        i = get_long("Card number: ");
         if (i < 0)
         {
             printf("Check card number in input!\n\n");
