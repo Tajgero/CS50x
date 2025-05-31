@@ -9,7 +9,7 @@ double pow(double x, double y);
 // Main function
 int main(void)
 {
-    long card = get_positive_long();
+    double card = get_positive_long();
 
     for (int i = 0; i < card; i++)
     {
