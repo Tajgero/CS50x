@@ -9,7 +9,7 @@ int main(void)
 {
     long card = get_positive_long();
 
-    for (i = 0; )
+    for (i = 0; ; i * 10)
     {
 
     }
