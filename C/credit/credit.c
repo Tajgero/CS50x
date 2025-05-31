@@ -9,11 +9,11 @@ double pow(double x, double y);
 // Main function
 int main(void)
 {
-    double card = get_positive_long();
+    long card = get_positive_long();
 
     for (int i = 0; i < card; i++)
     {
-        printf("wynik: %li\n", (card % pow(10, i + 1)) / pow(10, i));
+        printf("wynik: %li\n", (card % pow(10.0, i + 1)) / pow(10.0, i));
     }
 
     printf("%li\n", (card % 1000) / 100);
