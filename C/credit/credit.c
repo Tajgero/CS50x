@@ -2,8 +2,9 @@
 #include <math.h>
 #include <stdio.h>
 
-// Placeholders
+// Prototypes
 long get_positive_long(void);
+double pow(double x, double y);
 
 // Main function
 int main(void)
@@ -12,7 +13,7 @@ int main(void)
 
     for (i = 0; i < card; i++)
     {
-        i
+        
     }
 
     printf("%li\n", (card % 1000) / 100);
