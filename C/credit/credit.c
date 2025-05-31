@@ -9,7 +9,12 @@ int main(void)
 {
     long card = get_positive_long();
 
-    printf("%li\n", (card % 100) / 10);
+    for (i = 0; )
+    {
+
+    }
+
+    printf("%li\n", (card % 1000) / 100);
 
     printf("AMEX\n");
     printf("MASTERCARD\n");
