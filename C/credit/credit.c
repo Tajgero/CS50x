@@ -11,9 +11,9 @@ int main(void)
 {
     long card = get_positive_long();
 
-    for (i = 0; i < card; i++)
+    for (int i = 0; i < card; i++)
     {
-        
+        printf("wynik: %li\n", (card % pow(10, i + 1)) / pow(10, i));
     }
 
     printf("%li\n", (card % 1000) / 100);
