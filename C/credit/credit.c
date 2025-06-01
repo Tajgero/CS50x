@@ -42,6 +42,7 @@ long get_positive_long(void)
     return i;
 }
 
+
 int get_int_len (int value)
 {
   int l = 1;
@@ -52,3 +53,6 @@ int get_int_len (int value)
     }
   return l;
 }
+
+
+
