@@ -11,14 +11,13 @@ double pow(double x, double y);
 // Main function
 int main(void)
 {
-    long card = get_positive_long();
-    // int len = get_int("Insert length of a card number: \n")
+    long card = get_positive_long(); // Only positive non zero number
+    int len_card = get_int_len(card); // Length of a card number
 
-    printf("Length: %i\n", get_int_len(card));
-    // for (int i = 0; i < card; i++)
-    // {
-    //     printf("wynik: %ld\n", (card % (int) pow(10, i + 1)) / (int) pow(10, i));
-    // }
+    for (int i = 0; i < len_card; i++)
+    {
+        printf("wynik: %ld\n", (card % (int) pow(10, i + 1)) / (int) pow(10, i));
+    }
 
     printf("AMEX\n");
     printf("MASTERCARD\n");
@@ -46,9 +45,10 @@ long get_positive_long(void)
 int get_int_len (int value)
 {
   int l = 1;
-    while(value > 9)
+    while(value > 9) // Checks if only one digit left
     {
-        l++; value/=10;
+        l++;
+        value /= 10; // Takes left of a number ex. 352.5 --> 352
     }
   return l;
 }
