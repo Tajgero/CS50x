@@ -14,7 +14,7 @@ int main(void)
     long card = get_positive_long();
     // int len = get_int("Insert length of a card number: \n")
 
-    printf("Length: %i\n", get_int_len(card))
+    printf("Length: %i\n", get_int_len(card));
     // for (int i = 0; i < card; i++)
     // {
     //     printf("wynik: %ld\n", (card % (int) pow(10, i + 1)) / (int) pow(10, i));
