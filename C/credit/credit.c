@@ -20,8 +20,6 @@ int main(void)
     //     printf("wynik: %ld\n", (card % (int) pow(10, i + 1)) / (int) pow(10, i));
     // }
 
-    printf("%li\n", (card % 1000) / 100);
-
     printf("AMEX\n");
     printf("MASTERCARD\n");
     printf("VISA\n");
