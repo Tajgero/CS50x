@@ -16,7 +16,7 @@ int main (int argc, string argv[])
 
     for (int i = 0, length = strlen(text); i < length; i++)
     {
-        if (!isalpha(text[i]))
+        if (!isalpha(text[i])) // Is not !!!
         {
             printf("Not a letter.\n");
             return 2;
