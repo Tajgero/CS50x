@@ -42,6 +42,8 @@ int compute_score(string word)
         {
             word[i] = toupper(word[i]); // If char is lower -> upper
         }
-        word[i]
+
+        // Assign scores: A -> 65 (index A as 0 for POINTS array and so on...)
+        score += POINTS(word[i] - 'A')
     }
 }
