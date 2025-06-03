@@ -2,10 +2,10 @@
 #include <stdio.h>
 #include <string.h>
 
-int main (void)
+int main (int argc, string argv[])
 {
     // Get user input
-    string text = get_string("Input: \n");
+    string text = argv[1];
 
     // Iteratre through each element in string
     for (int i = 1, length = strlen(text); i < length; i++)
