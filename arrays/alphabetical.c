@@ -20,4 +20,5 @@ int main (void)
 
     // Print yes or no
     printf("Yes\n");
+    return 0;
 }
