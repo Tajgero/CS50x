@@ -1,6 +1,7 @@
 #include <cs50.h>
 #include <stdio.h>
 #include <string.h>
+#include <ctype.h>
 
 int main (int argc, string argv[])
 {
@@ -10,7 +11,17 @@ int main (int argc, string argv[])
         printf("Provide a word.\n");
         return 1;
     }
+
     string text = argv[1];
+
+    for (int i = 0, length = strlen(text); i < length; i++)
+    {
+        if (!isalpha(text[i]))
+        {
+            printf("Not a letter.\n");
+            return 2;
+        }
+    }
 
     // Iteratre through each element in string
     for (int i = 1, length = strlen(text); i < length; i++)
