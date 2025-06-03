@@ -10,8 +10,8 @@ int compute_score(string word);
 int main (void)
 {
     // Prompt the user for two words
-    string p1 = get_string("Player 1 word: \n");
-    string p2 = get_string("Player 2 word: \n");
+    string p1 = get_string("Player 1 word: ");
+    string p2 = get_string("Player 2 word: ");
 
     // Score of each word
     int score1 = compute_score(p1);
@@ -45,7 +45,7 @@ int compute_score(string word)
         }
 
         // Assign scores: A -> 65 (index A as 0 for POINTS array and so on...)
-        index_points = POINTS(word[i] - 'A')
+        index_points = POINTS[word[i] - 'A'];
 
         if (index_points > 'A' && index_points < 'Z') // If is in alphabet
         {
