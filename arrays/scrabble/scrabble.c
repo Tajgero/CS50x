@@ -28,7 +28,7 @@ int main (void)
     }
     else
     {
-        printf("Player 2 is a winner\n");
+        printf("Player 2 is a winner!\n");
     }
 }
 
