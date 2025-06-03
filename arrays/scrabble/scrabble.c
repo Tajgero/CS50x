@@ -1,6 +1,7 @@
 #include <cs50.h>
 #include <stdio.h>
 #include <string.h>
+#include <ctype.h>
 
 // Prototypes for each A-Z letter
 int POINTS[] = {1, 3, 3, 2, 1, 4, 2, 4, 1, 8, 5, 1, 3, 1, 1, 3, 10, 1, 1, 1, 1, 4, 4, 8, 4, 10};
@@ -19,24 +20,27 @@ int main (void)
     // Print the winner
     if (p1 > p2)
     {
-        printf("Player 1 is a winner!");
+        printf("Player 1 is a winner!\n");
     }
     else if (p1 == p2)
     {
-        printf("Tie!");
+        printf("Tie!\n");
     }
     else
     {
-        printf("Player 2 is a winner");
+        printf("Player 2 is a winner\n");
     }
 }
 
 int compute_score(string word)
 {
-    int big_letter = 32
     // Compute scores
     for (int i = 0, len = strlen(word); i < len; i++)
     {
-        word[i] 
+        if (islower(word[i]))
+        {
+            word[i] = toupper(word[i]); // If char is lower -> upper
+        }
+        word[i]
     }
 }
