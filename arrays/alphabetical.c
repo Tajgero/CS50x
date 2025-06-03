@@ -10,9 +10,8 @@ int main (void)
     // Iteratre through each element in string
     for (int i = 0, length = strlen(text); i < length; i++)
     {
-        printf("%c %i", text[i], text[i]);
+        printf("%c %i\n", text[i], text[i]);
     }
-    printf("\n");
         // Check if alphabetical
 
     // Print yes or no
