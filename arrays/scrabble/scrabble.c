@@ -33,9 +33,10 @@ int main (void)
 
 int compute_score(string word)
 {
+    int big_letter = 32
     // Compute scores
     for (int i = 0, len = strlen(word); i < len; i++)
     {
-        word[i]
+        word[i] 
     }
 }
