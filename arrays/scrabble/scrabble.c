@@ -35,7 +35,6 @@ int main (void)
 int compute_score(string word)
 {
     int score = 0;
-    int index_points = 0;
     // Compute scores
     for (int i = 0, len = strlen(word); i < len; i++)
     {
@@ -45,11 +44,9 @@ int compute_score(string word)
         }
 
         // Assign scores: A -> 65 (index A as 0 for POINTS array and so on...)
-        index_points = POINTS[word[i] - 'A'];
-
-        if (index_points > 'A' && index_points < 'Z') // If is in alphabet
+        if (word[i] > 'A' && word[i] < 'Z') // If is in alphabet
         {
-            score += index_points;
+            score += POINTS[word[i] - 'A'];
         }
     }
     return score;
