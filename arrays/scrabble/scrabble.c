@@ -1,13 +1,37 @@
 #include <cs50.h>
 #include <stdio.h>
 
+// Prototypes for each A-Z letter
+int POINTS[] = {1, 3, 3, 2, 1, 4, 2, 4, 1, 8, 5, 1, 3, 1, 1, 3, 10, 1, 1, 1, 1, 4, 4, 8, 4, 10};
+int compute_score(string word);
+
 int main (void)
 {
     // Prompt the user for two words
-    string p1 = get_string("Player 1 word: \n")
-    string p2 = get_string("Player 2 word: \n")
+    string p1 = get_string("Player 1 word: \n");
+    string p2 = get_string("Player 2 word: \n");
 
-    // Compute the score of each word
-    
+    // Score of each word
+    int score1 = compute_score(p1);
+    int score2 = compute_score(p2);
+
     // Print the winner
+    if (p1 > p2)
+    {
+        printf("Player 1 is a winner!");
+    }
+    else if (p1 == p2)
+    {
+        printf("Tie!");
+    }
+    else
+    {
+        printf("Player 2 is a winner");
+    }
+}
+
+int compute_score(string word)
+{
+    // Compute scores
+    
 }
