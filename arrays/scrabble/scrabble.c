@@ -34,8 +34,8 @@ int main (void)
 
 int compute_score(string word)
 {
-    int score = 0
-    int index_points = 0
+    int score = 0;
+    int index_points = 0;
     // Compute scores
     for (int i = 0, len = strlen(word); i < len; i++)
     {
