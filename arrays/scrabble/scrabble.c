@@ -47,7 +47,7 @@ int compute_score(string word)
         // Assign scores: A -> 65 (index A as 0 for POINTS array and so on...)
         index_points = POINTS(word[i] - 'A')
 
-        if (index_points > 'A' && index_points < 'Z')
+        if (index_points > 'A' && index_points < 'Z') // If is in alphabet
         {
             score += index_points;
         }
