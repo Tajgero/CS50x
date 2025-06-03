@@ -18,11 +18,11 @@ int main (void)
     int score2 = compute_score(p2);
 
     // Print the winner
-    if (p1 > p2)
+    if (score1 > score2)
     {
         printf("Player 1 is a winner!\n");
     }
-    else if (p1 == p2)
+    else if (score1 == score2)
     {
         printf("Tie!\n");
     }
@@ -35,6 +35,7 @@ int main (void)
 int compute_score(string word)
 {
     int score = 0
+    int index_points = 0
     // Compute scores
     for (int i = 0, len = strlen(word); i < len; i++)
     {
@@ -44,6 +45,12 @@ int compute_score(string word)
         }
 
         // Assign scores: A -> 65 (index A as 0 for POINTS array and so on...)
-        score += POINTS(word[i] - 'A')
+        index_points = POINTS(word[i] - 'A')
+
+        if (index_points > 'A' && index_points < 'Z')
+        {
+            score += index_points;
+        }
     }
+    return score;
 }
