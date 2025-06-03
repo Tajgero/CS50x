@@ -20,7 +20,7 @@ int main (void)
     // Print the winner
     if (score1 > score2)
     {
-        printf("Player 1 is a winner!\n");
+        printf("Player 1 wins!\n");
     }
     else if (score1 == score2)
     {
@@ -28,7 +28,7 @@ int main (void)
     }
     else
     {
-        printf("Player 2 is a winner!\n");
+        printf("Player 2 wins!\n");
     }
 }
 
