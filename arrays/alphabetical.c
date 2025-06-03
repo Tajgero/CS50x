@@ -5,6 +5,11 @@
 int main (int argc, string argv[])
 {
     // Get user input
+    if (argc != 2)
+    {
+        printf("Provide a word.\n");
+        return 1;
+    }
     string text = argv[1];
 
     // Iteratre through each element in string
@@ -14,7 +19,7 @@ int main (int argc, string argv[])
         if (text[i] < text[i - 1])
         {
             printf("No\n");
-            return 1;
+            return 0;
         }
     }
 
