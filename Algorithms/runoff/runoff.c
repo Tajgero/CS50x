@@ -132,7 +132,7 @@ bool vote(int voter, int rank, string name)
         if (strcmp(candidates[cand].name, name) == 0)
         {
             preferences[voter][rank] = candidates[cand].votes;
-        }
+        } 
     }
 
     // Candidate not found
