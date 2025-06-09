@@ -1,0 +1,14 @@
+sort1 uses: Bubble sort
+
+How do you know?: rev 5s, rand 7s, sor 0.6s
+O(n^2), Omega(n)
+
+sort2 uses: Merge sort
+
+How do you know?: rev 0.5s, rand 0.5s, sor 0,5s
+O(log n), Omega(log n)
+
+sort3 uses: Selection sort
+
+How do you know?: rev 3.1s, rand 3s, sor 3s
+O(n^2), Omega(n^2)
