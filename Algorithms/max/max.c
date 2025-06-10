@@ -35,6 +35,6 @@ int max(int array[], int n)
             max = array[i];
         }
     }
-    
+
     return max;
 }
