@@ -63,14 +63,14 @@ int main(void)
 void sort_cities(void)
 {
     for (int i = 0; i < NUM_CITIES; i++)
-    int swapped = 0;
     {
+        int swapped = 0;
         int previous = temps[i].temp;
-        int previous_c = temps[i].city;
+        string previous_c = temps[i].city;
         for (int j = 0; j < NUM_CITIES - 1 - i; j++)
         {
             int now = temps[j].temp;
-            int now_c = temps[j].city;
+            string now_c = temps[j].city;
             if (temps[j].temp < temps[j + 1].temp)
                 {
                     temps[j] = temps[j + 1];
