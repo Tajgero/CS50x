@@ -39,6 +39,8 @@ int convert(string input)
     // the null terminator one position to the left
     input[last_index] = input[last_index + 1]
 
+    // Return this value plus 10 times
+    // the integer value of the new shortened string.
     
 
     return 0;
