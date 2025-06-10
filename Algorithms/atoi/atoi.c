@@ -41,7 +41,5 @@ int convert(string input)
 
     // Return this value plus 10 times
     // the integer value of the new shortened string.
-    
-
-    return 0;
+    return num + 10 * 
 }
