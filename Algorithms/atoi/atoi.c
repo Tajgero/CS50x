@@ -26,10 +26,10 @@ int main(void)
 int convert(string input)
 {
     int i = 0;
-    while (input[i] != '\n')
+    while (input[i] != '\0')
     {
         i++;
     }
-    
+
     return 0;
 }
