@@ -72,14 +72,16 @@ void sort_cities(void)
             int now = temps[j].temp;
             string now_c = temps[j].city;
             if (temps[j].temp > temps[j + 1].temp)
-                {
-                    avg_temp temporary = temps[j];
-                    temps[j] = temps[j + 1];
-                    temps[j + 1] = temporary;
-                    swapped = true;
-                }
-            if (swapped == false)
-                break;
+            {
+                avg_temp temporary = temps[j];
+                temps[j] = temps[j + 1];
+                temps[j + 1] = temporary;
+                swapped = true;
+            }
+
+        // If no sort by inner loop
+        if (swapped == false)
+            break;
 
         }
     }
