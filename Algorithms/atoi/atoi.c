@@ -40,7 +40,8 @@ int convert(string input)
     input[last_index] = input[last_index + 1];
 
     // Base case (to stop recursive process)
-    if 
+    if (input[last_index] == '\0')
+        return 0;
 
     // Return this value plus 10 times
     // the integer value of the new shortened string (recursively).
