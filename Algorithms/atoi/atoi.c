@@ -39,7 +39,10 @@ int convert(string input)
     // the null terminator one position to the left
     input[last_index] = input[last_index + 1];
 
+    // Base case (to stop recursive process)
+    if 
+
     // Return this value plus 10 times
-    // the integer value of the new shortened string.
-    return num + 10;
+    // the integer value of the new shortened string (recursively).
+    return num + 10 * convert(input);
 }
