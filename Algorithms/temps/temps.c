@@ -68,7 +68,7 @@ void sort_cities(void)
         {
             if (temps[j].temps < temps[j + 1].temps)
                 {
-                    temps[j] 
+                    temps[j] = temps[j + 1]
                 }
         }
     }
