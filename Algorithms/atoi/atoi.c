@@ -25,8 +25,8 @@ int main(void)
 
 int convert(string input)
 {
-    int i = 0;
-    while (input[i + 1] != '\0')
+    int last_index = 0;
+    while (input[last_index + 1] != '\0')
     {
         i++;
     }
