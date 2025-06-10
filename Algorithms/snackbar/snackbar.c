@@ -81,14 +81,12 @@ void add_items(void)
     menu[2].price = 2
     menu[3].item = "Water"
     menu[3].price = 2
-
-    
-
     return;
 }
 
 // Search through the menu array to find an item's cost
 float get_cost(string item)
 {
-    return 0.0;
+    for (int i = 0; i < )
+    ;
 }
