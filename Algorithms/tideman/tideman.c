@@ -1,11 +1,19 @@
 #include <cs50.h>
 #include <stdio.h>
+#include <string.h>
 
 // Max number of candidates
 #define MAX 9
 
 // preferences[i][j] is number of voters who prefer i over j
 int preferences[MAX][MAX];
+
+// cand over\cand below
+//           0 1 2 3
+// 0         x x x x
+// 1         x x x x
+// 2         x x x x
+// 3         x x x x
 
 // locked[i][j] means i is locked in over j
 bool locked[MAX][MAX];
@@ -69,6 +77,10 @@ int main(int argc, string argv[])
     for (int i = 0; i < voter_count; i++)
     {
         // ranks[i] is voter's ith preference
+        // These choices for each voter on candidate are different
+        // rank_0, rank_1, rank_2
+        // [cand,   cand,   cand] -> ranks
+        // ranks[0] -> best candidate; ranks[-1] -> worst candidate
         int ranks[candidate_count];
 
         // Query for each rank
@@ -98,13 +110,41 @@ int main(int argc, string argv[])
 // Update ranks given a new vote
 bool vote(int rank, string name, int ranks[])
 {
-    // TODO
+    // Ranks is array with preference of candidate
+    // Iterate each candidate
+    for (cand = 0; cand < candidate_count; cand++)
+    {
+        // If candidate found
+        if (strcmp(candidates[cand], name) == 0)
+        {
+            // Update ranks with preference and return true
+            // For this candidate I have this preference
+            // [rank_0=cand, rank_1=cand, ...]
+            ranks[rank] = cand;
+            return true;
+        }
+    }
+    // If not found, don't update and return false
     return false;
 }
 
 // Update preferences given one voter's ranks
+// Once for each voter, input is candidate ranks (preference of this candidate)
 void record_preferences(int ranks[])
 {
+    // Iterate for each candidate
+    for (int cand; cand < candidate_count; cand++)
+    {
+        // Iterate through each candidate rank in ranks[]
+        // ranks[] for voter -> [rank_0=cand, rank_1=cand, ...]
+        // candidate_count is size of this array
+        for (int rank = 0; rank < candidate_count; rank++)
+        {
+            // How many people thinks this candidate[0][] is better than
+            // candidate[][3] for example.
+            preferences
+        }
+    }
     // TODO
     return;
 }

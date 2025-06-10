@@ -1,5 +1,6 @@
 #include <cs50.h>
 #include <stdio.h>
+#include <string.h>
 
 // Max voters and candidates
 #define MAX_VOTERS 100
@@ -7,6 +8,13 @@
 
 // preferences[i][j] is jth preference for voter i
 int preferences[MAX_VOTERS][MAX_CANDIDATES];
+
+// Voter\preference
+//       0 1 2
+// 0     x x x
+// 1     x x x
+// 2     x x x
+// 3     x x x
 
 // Candidates have name, vote count, eliminated status
 typedef struct
@@ -131,10 +139,11 @@ bool vote(int voter, int rank, string name)
         // Candidate found
         if (strcmp(candidates[cand].name, name) == 0)
         {
-            preferences[voter][rank] = candidates[cand].votes;
-        } 
+            // Update preference table for candidate index
+            preferences[voter][rank] = cand;
+            return true;
+        }
     }
-
     // Candidate not found
     return false;
 }
@@ -144,34 +153,78 @@ bool vote(int voter, int rank, string name)
 // by looking at each voter’s top choice candidate who hasn’t yet been eliminated)
 void tabulate(void)
 {
-    // TODO
+    // For candidate in column in preferences (runoffs)
+    for (int run = 0, cand; run < voter_count; run++)
+    {
+        // Candidate index
+        cand = preferences[run][0]; // First column
+
+        // If first preference has been eliminated
+        if (candidates[cand].eliminated == true)
+            cand = preferences[run][1]; // Second column
+
+        // If second preference has been eliminated
+        if (candidates[cand].eliminated == true)
+            cand = preferences[run][2]; // Third column
+
+        // Add one vote
+        candidates[cand].votes++;
+    }
     return;
 }
 
 // Print the winner of the election, if there is one
 bool print_winner(void)
 {
-    // TODO
+    // Iterate through each candidate
+    for (int cand = 0; cand < candidate_count; cand++)
+    {
+        // If more than half of the votes
+        if (candidates[cand].votes > voter_count / 2)
+        {
+            printf("%s\n", candidates[cand].name);
+            return true;
+        }
+    }
+    // No one won yet
     return false;
 }
 
 // Return the minimum number of votes any remaining candidate has
 int find_min(void)
 {
-    // TODO
-    return 0;
+    // Iterate through each candidate and find minimum votes
+    int minimum = voter_count; // Ensures dynamic MAX value
+    for (int cand = 0; cand < candidate_count; cand++)
+    {
+        // If candidate has less than minimum and not eliminated, save it
+        if (candidates[cand].votes < minimum && !candidates[cand].eliminated)
+            minimum = candidates[cand].votes;
+    }
+    return minimum;
 }
 
 // Return true if the election is tied between all candidates, false otherwise
 bool is_tie(int min)
 {
-    // TODO
-    return false;
+    // Iterate through each candidates
+    for (int cand = 0; cand < candidate_count; cand++)
+    {
+        // If not equal, then not tie
+        if (candidates[cand].votes != min && !candidates[cand].eliminated)
+            return false;
+    }
+    return true;
 }
 
 // Eliminate the candidate (or candidates) in last place
 void eliminate(int min)
 {
-    // TODO
-    return;
+    // Iterate through each candidates
+    for (int cand = 0; cand < candidate_count; cand++)
+    {
+        // If candidate(s) has/have minimum votes
+        if (candidates[cand].votes == min && !candidates[cand].eliminated)
+            candidates[cand].eliminated = true;
+    }
 }
