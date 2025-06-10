@@ -67,7 +67,7 @@ void sort_cities(void)
         bool swapped;
         for (int j = 0; j < NUM_CITIES - 1 - i; j++)
         {
-            if (temps[j].temp <= temps[j + 1].temp)
+            if (temps[j].temp > temps[j + 1].temp)
             {
                 avg_temp temporary = temps[j];
                 temps[j] = temps[j + 1];
