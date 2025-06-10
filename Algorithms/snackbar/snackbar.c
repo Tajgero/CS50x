@@ -73,16 +73,17 @@ int main(void)
 // Add at least the first four items to the menu array
 void add_items(void)
 {
-    Burger: $9.5
-    Vegan Burger: $11
-    Hot Dog: $5
-    Cheese Dog: $7
-    Fries: $5
-    Cheese Fries: $6
-    Cold Pressed Juice: $7
-    Cold Brew: $3
-    Water: $2
-    Soda: $2
+    menu[0].item = "Burger"
+    menu[0].price = 9.5
+    menu[1].item = "Fries"
+    menu[1].price = 5
+    menu[2].item = "Soda"
+    menu[2].price = 2
+    menu[3].item = "Water"
+    menu[3].price = 2
+
+    
+
     return;
 }
 
