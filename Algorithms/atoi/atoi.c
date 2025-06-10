@@ -25,5 +25,11 @@ int main(void)
 
 int convert(string input)
 {
-    // TODO
+    int i = 0;
+    while (input[i] != '\n')
+    {
+        i++;
+    }
+    
+    return 0;
 }
