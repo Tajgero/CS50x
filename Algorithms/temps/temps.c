@@ -65,13 +65,9 @@ void sort_cities(void)
     for (int i = 0; i < NUM_CITIES; i++)
     {
         bool swapped;
-        int previous = temps[i].temp;
-        string previous_c = temps[i].city;
         for (int j = 0; j < NUM_CITIES - 1 - i; j++)
         {
-            int now = temps[j].temp;
-            string now_c = temps[j].city;
-            if (temps[j].temp > temps[j + 1].temp)
+            if (temps[j].temp <= temps[j + 1].temp)
             {
                 avg_temp temporary = temps[j];
                 temps[j] = temps[j + 1];
