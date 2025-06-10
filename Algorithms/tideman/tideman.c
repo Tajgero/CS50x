@@ -143,7 +143,9 @@ void record_preferences(int ranks[])
             // How many people thinks this candidate[0][] is better than
             // candidate[][3] for example.
             // ranks[0] -> best candidate
-            if ()
+            // If this cand is more to the left position in ranks than
+            // rank candidate, then add vote
+            if (ranks[cand])
             preferences[cand][rank] = ranks[rank]
         }
     }
