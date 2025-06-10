@@ -142,7 +142,8 @@ void record_preferences(int ranks[])
         {
             // How many people thinks this candidate[0][] is better than
             // candidate[][3] for example.
-            preferences
+            // ranks[0] -> best candidate
+            preferences = ranks[rank]
         }
     }
     // TODO
