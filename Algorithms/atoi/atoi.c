@@ -31,5 +31,7 @@ int convert(string input)
         i++;
     }
 
+    input[last_index] - '0' // 0 -> 48
+
     return 0;
 }
