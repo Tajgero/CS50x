@@ -64,20 +64,20 @@ void sort_cities(void)
 { // Bubble sort
     for (int i = 0; i < NUM_CITIES; i++)
     {
-        bool swapped;
+        //bool swapped;
         for (int j = 0; j < NUM_CITIES - 1 - i; j++)
         {
-            if (temps[j].temp <= temps[j + 1].temp)
+            if (temps[j].temp < temps[j + 1].temp)
             {
                 avg_temp temporary = temps[j];
                 temps[j] = temps[j + 1];
                 temps[j + 1] = temporary;
-                swapped = true;
+                //swapped = true;
             }
 
         // If no sort by inner loop
-        if (swapped == false)
-            break;
+        //if (swapped == false)
+            //break;
 
         }
     }
