@@ -65,8 +65,10 @@ void sort_cities(void)
     int swapped = 0;
     for (int i = 0; i < NUM_CITIES; i++)
     {
+        int previous = temps[i].temp;
         for (int j = 0; j < NUM_CITIES - 1 - i; j++)
         {
+            int now = temps[j].temp;
             if (temps[j].temp < temps[j + 1].temp)
                 {
                     temps[j] = temps[j + 1];
