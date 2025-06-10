@@ -29,17 +29,17 @@ int convert(string input)
     int last_index = 0;
     while (input[last_index + 1] != '\0')
     {
-        i++;
+        last_index++;
     }
 
     // convert last char to int
-    int num = input[last_index] - '0' // 0 -> 48 ex.['3'(51) - '0'(48) = 3(51 - 48)]
+    int num = input[last_index] - '0'; // 0 -> 48 ex.['3'(51) - '0'(48) = 3(51 - 48)]
 
     // Remove the last char from the string by moving
     // the null terminator one position to the left
-    input[last_index] = input[last_index + 1]
+    input[last_index] = input[last_index + 1];
 
     // Return this value plus 10 times
     // the integer value of the new shortened string.
-    return num + 10 * 
+    return num + 10;
 }
