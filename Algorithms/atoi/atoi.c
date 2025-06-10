@@ -25,13 +25,21 @@ int main(void)
 
 int convert(string input)
 {
+    // Finds last index of this string
     int last_index = 0;
     while (input[last_index + 1] != '\0')
     {
         i++;
     }
 
-    input[last_index] - '0' // 0 -> 48
+    // convert last char to int
+    int num = input[last_index] - '0' // 0 -> 48 ex.['3'(51) - '0'(48) = 3(51 - 48)]
+
+    // Remove the last char from the string by moving
+    // the null terminator one position to the left
+    input[last_index] = input[last_index + 1]
+
+    
 
     return 0;
 }
