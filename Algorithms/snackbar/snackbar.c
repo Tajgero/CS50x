@@ -23,7 +23,7 @@
 
 // Number of menu items
 // Adjust this value (10) to number of items input below
-#define NUM_ITEMS 10
+#define NUM_ITEMS 4
 
 // Menu itmes have item name and price
 typedef struct
@@ -73,20 +73,24 @@ int main(void)
 // Add at least the first four items to the menu array
 void add_items(void)
 {
-    menu[0].item = "Burger"
-    menu[0].price = 9.5
-    menu[1].item = "Fries"
-    menu[1].price = 5
-    menu[2].item = "Soda"
-    menu[2].price = 2
-    menu[3].item = "Water"
-    menu[3].price = 2
+    menu[0].item = "Burger";
+    menu[0].price = 9.5;
+    menu[1].item = "Fries";
+    menu[1].price = 5;
+    menu[2].item = "Soda";
+    menu[2].price = 2;
+    menu[3].item = "Water";
+    menu[3].price = 2;
     return;
 }
 
 // Search through the menu array to find an item's cost
 float get_cost(string item)
 {
-    for (int i = 0; i < )
-    ;
+    for (int i = 0; i < NUM_ITEMS; i++)
+    {
+        if (strcasecmp(menu[i].item, item) == 0)
+            return menu[i].price;
+    }
+    return 0;
 }
