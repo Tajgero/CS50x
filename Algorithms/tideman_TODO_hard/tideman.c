@@ -25,7 +25,7 @@ typedef struct
     int loser;
 } pair;
 
-// Array of candidates
+// Array of candidates (index -> name of cand)
 string candidates[MAX];
 pair pairs[MAX * (MAX - 1) / 2];
 
@@ -132,7 +132,7 @@ bool vote(int rank, string name, int ranks[])
 // Once for each voter, input is candidate ranks (preference of this candidate)
 void record_preferences(int ranks[])
 {
-    // Iterate for each candidate
+    // Iterate for each candidate (finding right one)
     for (int cand; cand < candidate_count; cand++)
     {
         // Iterate through each candidate rank in ranks[]
@@ -140,13 +140,25 @@ void record_preferences(int ranks[])
         // candidate_count is size of this array
         for (int rank = 0; rank < candidate_count; rank++)
         {
-            // How many people thinks this candidate[0][] is better than
-            // candidate[][3] for example.
-            // ranks[0] -> best candidate
-            // If this cand is more to the left position in ranks than
-            // rank candidate, then add vote
-            if (ranks[cand])
-            preferences[cand][rank] = ranks[rank]
+            /*
+                * How many people thinks this candidate[0][] is better than
+                  candidate[][3] for example. -> Preference
+                * ranks[0] -> best candidate; ranks[-1] -> worst candidate
+                * Compare if candidate is this one in ranks[] array
+                  and take it index of this array
+            */
+            int cand_prefer_index = ranks[rank]; // consider this rank
+            int cand_number = cand; // consider this candidate
+
+            // Check if cand is same as in rank for now
+            // Finds candidate
+            if (cand_prefer_index == cand_number)
+            {
+
+                // Update preference table ([row - cand][col - cand preference over this col])
+                // Update entire row by one except that same candidate
+                preferences[cand][] += 1
+            }
         }
     }
     // TODO
