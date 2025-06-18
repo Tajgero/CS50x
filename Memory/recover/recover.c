@@ -37,7 +37,7 @@ int main(int argc, char *argv[])
     // JPEG helper variables
     int number = 0;
     bool next_block = false;
-    bool new_jpeg = false;
+    bool first_jpeg = true;
 
     // 5. While there's still data left to read from the memory card
     while(fread(buffer, sizeof(uint8_t), BLOCK, card) == BLOCK)
@@ -46,7 +46,7 @@ int main(int argc, char *argv[])
         if (buffer[0] == 0xff && buffer[1] == 0xd8 && buffer[2] == 0xff && (buffer[3] & 0xf0) == 0xe0)
         {
             // If this new file is initialized at first
-            if (new_jpeg)
+            if (first_jpeg)
             {
                 // Put file name to buffer (file_name)
                 sprintf(file_name, "%03i.jpg", number);
@@ -54,7 +54,7 @@ int main(int argc, char *argv[])
                 // 7. Create JPEGs from the data
                 FILE *jpeg = fopen(file_name, "w");
                 fwrite(buffer, sizeof(uint8_t), BLOCK, card);
-                new_jpeg = false; // Deinitialize
+                first_jpeg = false; // Deinitialize
             }
             else
             {
