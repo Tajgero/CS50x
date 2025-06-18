@@ -45,25 +45,21 @@ int main(int argc, char *argv[])
         // 6. Find JPEG file by finding first 4 bytes in total
         if (buffer[0] == 0xff && buffer[1] == 0xd8 && buffer[2] == 0xff && (buffer[3] & 0xf0) == 0xe0)
         {
-            // If new start of jpeg file
+            // If this new file is initialized at first
             if (new_jpeg)
             {
-                // If this new file is initialized at first
-                if (new_jpeg)
-                {
-                    // Put file name to buffer (file_name)
-                    sprintf(file_name, "%03i.jpg", number);
+                // Put file name to buffer (file_name)
+                sprintf(file_name, "%03i.jpg", number);
 
-                    // 7. Create JPEGs from the data
-                    FILE *jpeg = fopen(file_name, "w");
-                    fwrite(buffer, sizeof(uint8_t), BLOCK, card);
-                    new_jpeg = false; // Deinitialize
-                }
-                else
-                {
-                    fclose(jpeg);
-                    number++;
-                }
+                // 7. Create JPEGs from the data
+                FILE *jpeg = fopen(file_name, "w");
+                fwrite(buffer, sizeof(uint8_t), BLOCK, card);
+                new_jpeg = false; // Deinitialize
+            }
+            else
+            {
+                fclose(jpeg);
+                number++;
             }
         }
         else
