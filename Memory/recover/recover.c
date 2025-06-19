@@ -1,6 +1,6 @@
 #include <cs50.h>
-#include <stdio.h>
 #include <stdint.h>
+#include <stdio.h>
 #include <stdlib.h>
 
 #define BLOCK 512
@@ -36,15 +36,18 @@ int main(int argc, char *argv[])
 
     // JPEG helper variables
     int number = 0;
-    bool next_block = false;
     bool first_jpeg = true;
+    bool next_block = false;
+    FILE *jpeg;
 
     // 5. While there's still data left to read from the memory card
-    while(fread(buffer, sizeof(uint8_t), BLOCK, card) == BLOCK)
+    while (fread(buffer, sizeof(uint8_t), BLOCK, card) == BLOCK)
     {
         // 6. Find JPEG file by finding first 4 bytes in total
-        if (buffer[0] == 0xff && buffer[1] == 0xd8 && buffer[2] == 0xff && (buffer[3] & 0xf0) == 0xe0)
+        if (buffer[0] == 0xff && buffer[1] == 0xd8 && buffer[2] == 0xff &&
+            (buffer[3] & 0xf0) == 0xe0)
         {
+
             // If this new file is initialized at first
             if (first_jpeg)
             {
@@ -52,26 +55,48 @@ int main(int argc, char *argv[])
                 sprintf(file_name, "%03i.jpg", number);
 
                 // 7. Create JPEGs from the data
-                FILE *jpeg = fopen(file_name, "w");
-                fwrite(buffer, sizeof(uint8_t), BLOCK, card);
-                first_jpeg = false; // Deinitialize
+                jpeg = fopen(file_name, "w");
+                if (jpeg == NULL)
+                {
+                    printf("New jpeg %03i cannot be created\n", number);
+                    return 1;
+                }
+                fwrite(buffer, sizeof(uint8_t), BLOCK, jpeg);
+                first_jpeg = false; // Deinitialize header signatures
+                next_block = true;  // Tell to search new blocks
             }
             else
             {
                 fclose(jpeg);
+                first_jpeg = false;
+                next_block = true;
                 number++;
+
+                // Put next file name to buffer (file_name)
+                sprintf(file_name, "%03i.jpg", number);
+
+                // 7. Create next JPEGs from the data
+                jpeg = fopen(file_name, "w");
+                if (jpeg == NULL)
+                {
+                    printf("New jpeg %03i cannot be created\n", number);
+                    return 1;
+                }
+                fwrite(buffer, sizeof(uint8_t), BLOCK, jpeg);
             }
         }
         else
         {
             if (next_block)
             {
-                fwrite(buffer, sizeof(uint8_t), BLOCK, card);
+                fwrite(buffer, sizeof(uint8_t), BLOCK, jpeg);
             }
         }
     }
+
     // 8. Close all
     free(file_name);
+    fclose(jpeg);
     fclose(card);
     return 0;
 }
