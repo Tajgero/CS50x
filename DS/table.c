@@ -23,9 +23,20 @@ int main(void)
     for (int i = 0; i < 3; i++)
     {
         char *phrase = get_string("Phrase")
+
+        // Find phrase bucket
+        int bucket = hash(phrase);
+        printf("%s hashes to %i\n", phrase, bucket)
     }
 }
 
+
+// Return correct bucket for given phrase
+int hash(char *phrase)
+{
+    // Returns 0-25, depending on the first char of the phrase
+    return;
+}
 
 bool unload(node *list)
 {
