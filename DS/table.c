@@ -35,7 +35,7 @@ int main(void)
 int hash(char *phrase)
 {
     // Returns 0-25, depending on the first char of the phrase
-    return;
+    return phrase[0] - 'A';
 }
 
 bool unload(node *list)
