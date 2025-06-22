@@ -1,4 +1,5 @@
 #include <cs50.h>
+#include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -22,11 +23,11 @@ int main(void)
     // Add items
     for (int i = 0; i < 3; i++)
     {
-        char *phrase = get_string("Phrase")
+        char *phrase = get_string("Phrase: ");
 
         // Find phrase bucket
         int bucket = hash(phrase);
-        printf("%s hashes to %i\n", phrase, bucket)
+        printf("%s hashes to %i\n", phrase, bucket);
     }
 }
 
@@ -35,7 +36,7 @@ int main(void)
 int hash(char *phrase)
 {
     // Returns 0-25, depending on the first char of the phrase
-    return phrase[0] - 'A';
+    return toupper(phrase[0]) - 'A';
 }
 
 bool unload(node *list)
