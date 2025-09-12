@@ -88,7 +88,7 @@ void free_family(person *p)
     pass;
 
     // TODO: Free child
-    pass; random
+    pass;
 }
 
 // Print each family member and their alleles.
