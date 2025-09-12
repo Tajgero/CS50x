@@ -40,10 +40,10 @@ int main(void)
 person *create_family(int generations)
 {
     // TODO: Allocate memory for new person
-    person *new_person = malloc(sizeof(person))
+    person *new_person = malloc(sizeof(person));
     if (new_person == NULL)
     {
-        return 1; // Not sure
+        return NULL; // Not sure
     }
 
     // If there are still generations left to create
@@ -58,8 +58,8 @@ person *create_family(int generations)
         new_person->parents[1] = parent1;
 
         // TODO: Randomly assign current person's alleles based on the alleles of their parents
-        new_person->alleles[0] = parents->alleles[random() % 2];
-        new_person->alleles[1] = parents->alleles[random() % 2];
+        new_person->alleles[0] = parent0->alleles[random() % 2];
+        new_person->alleles[1] = parent1->alleles[random() % 2];
     }
 
     // If there are no generations left to create
@@ -82,7 +82,11 @@ person *create_family(int generations)
 void free_family(person *p)
 {
     // TODO: Handle base case
-    pass;
+    if (p == NULL)
+    {
+        free(p);
+        return;
+    }
 
     // TODO: Free parents recursively
     pass;
