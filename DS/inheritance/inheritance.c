@@ -58,30 +58,37 @@ person *create_family(int generations)
         new_person->parents[1] = parent1;
 
         // TODO: Randomly assign current person's alleles based on the alleles of their parents
-        new_person->alleles[0] = parents->alleles
-        new_person->alleles[1] =
+        new_person->alleles[0] = parents->alleles[random() % 2];
+        new_person->alleles[1] = parents->alleles[random() % 2];
     }
 
     // If there are no generations left to create
     else
     {
         // TODO: Set parent pointers to NULL
+        new_person->parents[0] = NULL;
+        new_person->parents[1] = NULL;
 
         // TODO: Randomly assign alleles
+        new_person->alleles[0] = random_allele();
+        new_person->alleles[1] = random_allele();
     }
 
     // TODO: Return newly created person
-    return NULL;
+    return new_person;
 }
 
 // Free `p` and all ancestors of `p`.
 void free_family(person *p)
 {
     // TODO: Handle base case
+    pass;
 
     // TODO: Free parents recursively
+    pass;
 
     // TODO: Free child
+    pass;
 }
 
 // Print each family member and their alleles.
