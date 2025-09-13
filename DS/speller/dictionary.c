@@ -58,6 +58,7 @@ bool load(const char *dictionary)
         }
 
         // Copy word into node
+        strcpy()
     }
 
     // Close dictionary
