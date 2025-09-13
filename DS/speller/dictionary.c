@@ -111,6 +111,7 @@ bool unload(void)
     {
         // New ptr to traverse
         node *ptr = table[index];
+        node *trash = ptr;
 
         // Swap method with list and ptr
         while(ptr != NULL)
