@@ -25,7 +25,7 @@ bool check(const char *word)
     return false;
 }
 
-// Hashes word to a number
+// Hashes word to a number (returns correct bucket for table)
 unsigned int hash(const char *word)
 {
     // TODO: Improve this hash function
