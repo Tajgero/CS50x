@@ -51,7 +51,7 @@ int main(int argc, char *argv[])
     if (root == NULL)
     {
         return 1;
-    }
+   }
 
     root->is_word = false;
     for (int i = 0; i < SIZE_OF_ALPHABET; i++)
