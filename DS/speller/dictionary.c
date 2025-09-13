@@ -46,14 +46,15 @@ bool check(const char *word)
 // Hashes word to a number (returns correct bucket for table)
 unsigned int hash(const char *word)
 {
-    // Hash function
-    int avg = 0; // counter
-    for (int i = 0, n = strlen(word); i < n; i++)
-    {
-        avg += toupper(word[i]);
-    }
+    return toupper(word[0]) - 'A';
+    // // Hash function
+    // int avg = 0; // counter
+    // for (int i = 0, n = strlen(word); i < n; i++)
+    // {
+    //     avg += toupper(word[i]);
+    // }
 
-    return (int) (avg * 0.6180339887) % N;
+    // return (int) (avg * 0.6180339887) % N;
 }
 
 // Loads dictionary into memory, returning true if successful, else false
