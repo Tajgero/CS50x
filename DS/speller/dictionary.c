@@ -38,7 +38,7 @@ unsigned int hash(const char *word)
         avg += word[i]
     }
 
-    return (avg * 0.6180339887) % N;
+    return (avg * 0.6180339887 / 1) % N;
 }
 
 // Loads dictionary into memory, returning true if successful, else false
