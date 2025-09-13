@@ -58,7 +58,7 @@ bool load(const char *dictionary)
         }
 
         // Copy word into node
-        strcpy()
+        strcpy(, bucket)
     }
 
     // Close dictionary
