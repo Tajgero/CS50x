@@ -53,8 +53,7 @@ unsigned int hash(const char *word)
         avg += toupper(word[i]);
     }
 
-    int new_number = (avg * 0.6180339887) % N;
-    return new_number;
+    return (int) ((double) (avg * 0.6180339887) % N);
 }
 
 // Loads dictionary into memory, returning true if successful, else false
@@ -94,7 +93,7 @@ bool load(const char *dictionary)
     }
 
     // Close dictionary
-    fclose(dictionary);
+    fclose(file);
     return true;
 }
 
@@ -108,8 +107,10 @@ unsigned int size(void)
 // Unloads dictionary from memory, returning true if successful, else false
 bool unload(void)
 {
+    int nodes = WORDS_DICT; // counter
+
     // For each table[index] hash table
-    for (int index = 0, nodes = WORDS_DICT; index < N; index++)
+    for (int index = 0; index < N; index++)
     {
         // New ptr to traverse, and trash to delete nodes
         node *ptr = table[index];
