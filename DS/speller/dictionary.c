@@ -46,11 +46,9 @@ bool load(const char *dictionary)
     }
 
     // Read each word in dictionary until end of line
-    char c; // buffer
     char word[LENGTH + 1]; // word buffer
-    int index = 0; // index to place words
 
-    fscanf(file, "%s", )
+    fscanf(file, "%s", ); // gets formatted string (word) from file to a buffer
 
     while (fread(&c, sizeof(char), 1, file) != '\n')
     {
