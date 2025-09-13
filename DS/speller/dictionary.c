@@ -43,6 +43,7 @@ bool load(const char *dictionary)
     }
 
     // Read each word in dictionary
+    char c // buffer
     while (fread(&c, sizeof(char), 1, file))
 
     // Close dictionary
