@@ -35,11 +35,16 @@ unsigned int hash(const char *word)
 // Loads dictionary into memory, returning true if successful, else false
 bool load(const char *dictionary)
 {
+    // Open dictionary
     FILE *file = fopen(dictionary, "r")
     if (file == NULL)
     {
         return false;
     }
+
+    // Read each word in dictionary
+    while (fread(&c, sizeof(char), 1, file))
+
     // TODO
     return false;
 }
