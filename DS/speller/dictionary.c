@@ -50,12 +50,7 @@ bool load(const char *dictionary)
 
     fscanf(file, "%s", ); // gets formatted string (word) from file to a buffer
 
-    while (fread(&c, sizeof(char), 1, file) != '\n')
-    {
-        // Add each word to table
-        word[index] = c;
-        index++;
-    }
+    while
 
     // Close dictionary
     fclose(dictionary);
