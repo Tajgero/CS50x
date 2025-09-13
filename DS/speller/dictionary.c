@@ -51,7 +51,11 @@ bool load(const char *dictionary)
     while (fscanf(file, "%s", word) != EOF) // gets formatted string (word) from file to a buffer in loop to EOF
     {
         // Assign memory for node
-        node *
+        node *bucket = malloc(sizeof(node));
+        if (bucket == NULL)
+        {
+            return false;
+        }
     }
 
     // Close dictionary
