@@ -63,7 +63,8 @@ bool load(const char *dictionary)
 
         // Use hash func and put up to the table
         int bucket = hash(n->word);
-        
+
+        free(n); // free node for another one
     }
 
     // Close dictionary
