@@ -42,9 +42,12 @@ bool load(const char *dictionary)
         return false;
     }
 
-    // Read each word in dictionary
+    // Read each word in dictionary until end of line
     char c // buffer
-    while (fread(&c, sizeof(char), 1, file))
+    while (fread(&c, sizeof(char), 1, file) != '\n')
+    {
+        
+    }
 
     // Close dictionary
     fclose(dictionary);
