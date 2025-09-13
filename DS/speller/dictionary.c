@@ -47,7 +47,7 @@ bool load(const char *dictionary)
     char word[LENGTH + 1]; // word buffer
     while (fread(&c, sizeof(char), 1, file) != '\n')
     {
-
+        // Add each word to table
     }
 
     // Close dictionary
