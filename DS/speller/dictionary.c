@@ -15,8 +15,9 @@ typedef struct node
     struct node *next;
 } node;
 
-// TODO: Choose number of buckets in hash table
+// Choose number of buckets in hash table
 const unsigned int N = 50;
+int WORDS_DICT = 0; // Keep track of dictionary words
 
 // Hash table
 node *table[N];
@@ -35,7 +36,7 @@ unsigned int hash(const char *word)
     int avg = 0;
     for (int i = 0, n = strlen(word); i < n; i++)
     {
-        avg += word[i]
+        avg += word[i];
     }
 
     int new_number = (avg * 0.6180339887) % N;
@@ -57,6 +58,8 @@ bool load(const char *dictionary)
 
     while (fscanf(file, "%s", word) != EOF) // gets formatted string (word) from file to a buffer in loop to EOF
     {
+        WORDS_DICT++; // global value to keep track of words
+
         // Assign memory for word
         node *n = malloc(sizeof(node));
         if (n == NULL)
@@ -85,8 +88,8 @@ bool load(const char *dictionary)
 // Returns number of words in dictionary if loaded, else 0 if not yet loaded
 unsigned int size(void)
 {
-    // TODO
-    return 0;
+    // From load() it keeps track of words
+    return WORDS_DICT;
 }
 
 // Unloads dictionary from memory, returning true if successful, else false
