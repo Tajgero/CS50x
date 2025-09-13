@@ -25,8 +25,14 @@ node *table[N];
 // Returns true if word is in dictionary, else false
 bool check(const char *word)
 {
+    // Find hash value of a word
     int checked = hash(word);
-    table[checked]
+
+    
+    for (node *ptr = table[checked]; ptr != NULL; ptr = ptr->next)
+    {
+
+    }
     return false;
 }
 
