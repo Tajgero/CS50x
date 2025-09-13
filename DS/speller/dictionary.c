@@ -21,8 +21,6 @@ node *table[N];
 // Returns true if word is in dictionary, else false
 bool check(const char *word)
 {
-    for ()
-
     // TODO
     return false;
 }
@@ -37,6 +35,11 @@ unsigned int hash(const char *word)
 // Loads dictionary into memory, returning true if successful, else false
 bool load(const char *dictionary)
 {
+    FILE *file = fopen(dictionary, "r")
+    if (file == NULL)
+    {
+        return false;
+    }
     // TODO
     return false;
 }
