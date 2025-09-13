@@ -45,12 +45,14 @@ bool load(const char *dictionary)
         return false;
     }
 
-    // Read each word in dictionary until end of line
+    // Read each word in dictionary and do some work
     char word[LENGTH + 1]; // word buffer
 
-    fscanf(file, "%s", ); // gets formatted string (word) from file to a buffer
-
-    while
+    while (fscanf(file, "%s", word) != EOF) // gets formatted string (word) from file to a buffer in loop to EOF
+    {
+        // Assign memory for node
+        node *
+    }
 
     // Close dictionary
     fclose(dictionary);
