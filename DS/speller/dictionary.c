@@ -113,7 +113,7 @@ bool unload(void)
         node *ptr = table[index];
         node *trash = ptr;
 
-        // Swap method with list and ptr
+        // Traversing ptr with trash
         while(ptr != NULL)
         {
             // Set next node to next one and delete trash node
