@@ -61,11 +61,13 @@ bool load(const char *dictionary)
         strcpy(n->word, word);
         n->next = NULL;
 
-        // Use hash func and put up to the table
+        // Use hash func
         int bucket = hash(n->word);
+
+        // Insert node to hash table
         
 
-        free(n); // free node for another one
+        free(n); // free node for another word
     }
 
     // Close dictionary
