@@ -17,7 +17,7 @@ typedef struct node
 } node;
 
 // Choose number of buckets in hash table
-const unsigned int N = 70;
+const unsigned int N = 150;
 int WORDS_DICT = 0; // Keep track of dictionary words
 
 // Hash table
@@ -46,15 +46,17 @@ bool check(const char *word)
 // Hashes word to a number (returns correct bucket for table)
 unsigned int hash(const char *word)
 {
-    return toupper(word[0]) - 'A';
-    // // Hash function
-    // int avg = 0; // counter
-    // for (int i = 0, n = strlen(word); i < n; i++)
-    // {
-    //     avg += toupper(word[i]);
-    // }
+    // // Another hash function - 26 buckets MAX, 6s stable
+    // return toupper(word[0]) - 'A';
 
-    // return (int) (avg * 0.6180339887) % N;
+    // Hash function - buckets dependent, 70 in 6s, 250 in 0.03s
+    int avg = 0; // counter
+    for (int i = 0, n = strlen(word); i < n; i++)
+    {
+        avg += toupper(word[i]);
+    }
+
+    return (int) (avg * 0.6180339887) % N;
 }
 
 // Loads dictionary into memory, returning true if successful, else false
