@@ -106,6 +106,24 @@ unsigned int size(void)
 // Unloads dictionary from memory, returning true if successful, else false
 bool unload(void)
 {
-    // TODO
+    // For each table[index] hash table
+    for (int index = 0; index < N; index++)
+    {
+        // New ptr to traverse
+        node *ptr = table[index];
+
+        // Swap method with list and ptr
+        while(ptr != NULL)
+        {
+            // Set next node in list
+            ptr = table[index]->next;
+            free(table[index]);
+
+            // Repoint list to ptr for next node
+            table[index] = ptr;
+        }
+    }
+    return true; // When finished
+
     return false;
 }
