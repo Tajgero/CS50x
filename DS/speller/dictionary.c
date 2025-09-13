@@ -109,20 +109,19 @@ bool unload(void)
     // For each table[index] hash table
     for (int index = 0; index < N; index++)
     {
-        // New ptr to traverse
+        // New ptr to traverse, and trash to delete nodes
         node *ptr = table[index];
         node *trash = ptr;
 
         // Swap method with list and ptr
         while(ptr != NULL)
         {
-            // Set next node in list
-            trash = ptr;
+            // Set next node to next one and delete trash node
             ptr = ptr->next;
             free(trash);
 
-            // Repoint list to ptr for next node
-            table[index] = ptr;
+            // Repoint trash to ptr for next node
+            trash = ptr;
         }
     }
     return true; // When finished
