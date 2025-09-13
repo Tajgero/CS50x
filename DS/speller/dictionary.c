@@ -67,7 +67,6 @@ bool load(const char *dictionary)
         // Insert node to hash table 1. Node to first element 2. Set head to new node
         n->next = table[bucket]->next;
         table[bucket] = n;
-
         free(n); // free node for another word
     }
 
