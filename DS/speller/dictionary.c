@@ -44,7 +44,7 @@ bool load(const char *dictionary)
 
     // Read each word in dictionary until end of line
     char c // buffer
-    char *word = 
+    char *word = []
     while (fread(&c, sizeof(char), 1, file) != '\n')
     {
 
