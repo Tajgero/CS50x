@@ -64,8 +64,8 @@ bool load(const char *dictionary)
         // Use hash func
         int bucket = hash(n->word);
 
-        // Insert node to hash table
-        n->next = table[bucket];
+        // Insert node to hash table 1. Node to first element 2. Set head to new node
+        n->next = table[bucket]->next;
         table[bucket] = n;
 
         free(n); // free node for another word

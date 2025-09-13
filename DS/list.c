@@ -39,7 +39,7 @@ int main(void)
         *  Second step switches head to 1st node
         *  If head is NULL then it is last node
         */
-        head = n->next;
+        n->next = head;
         head = n;
 
         // Visualizer
