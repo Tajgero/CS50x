@@ -109,7 +109,9 @@ int main(int argc, char *argv[])
 // TODO: Complete the check function, return true if found, false if not found
 bool check(char *word)
 {
-    node *ptr = 
+    node *ptr = root;
+
+    for (int i = 0; ptr->is_word != false; ptr = ptr->children)
     return false;
 }
 
