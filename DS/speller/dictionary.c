@@ -57,8 +57,13 @@ bool load(const char *dictionary)
             return false;
         }
 
-        // Copy word into node
-        strcpy(, bucket)
+        // Copy word into node and set node to NULL
+        strcpy(bucket->word, word);
+        bucket->next = NULL;
+
+        // Use hash func and put up to the table
+        hash(bucket->word);
+        
     }
 
     // Close dictionary
