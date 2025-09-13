@@ -17,7 +17,7 @@ typedef struct node
 } node;
 
 // Choose number of buckets in hash table
-const unsigned int N = 50;
+const unsigned int N = 70;
 int WORDS_DICT = 0; // Keep track of dictionary words
 
 // Hash table
