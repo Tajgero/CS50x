@@ -47,13 +47,13 @@ bool check(const char *word)
 unsigned int hash(const char *word)
 {
     // Hash function
-    int avg = 0;
+    int avg = 0; // counter
     for (int i = 0, n = strlen(word); i < n; i++)
     {
         avg += toupper(word[i]);
     }
 
-    return (int) ((double) (avg * 0.6180339887) % N);
+    return (int) ((avg * 0.6180339887) % N);
 }
 
 // Loads dictionary into memory, returning true if successful, else false
