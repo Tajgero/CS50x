@@ -47,7 +47,8 @@ bool check(const char *word)
 unsigned int hash(const char *word)
 {
     // Hash function
-    for (int i = 0, n = strlen(word), avg = 0; i < n; i++)
+    int avg = 0;
+    for (int i = 0, n = strlen(word); i < n; i++)
     {
         avg += toupper(word[i]);
     }
