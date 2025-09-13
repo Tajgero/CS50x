@@ -51,18 +51,18 @@ bool load(const char *dictionary)
     while (fscanf(file, "%s", word) != EOF) // gets formatted string (word) from file to a buffer in loop to EOF
     {
         // Assign memory for word
-        node *bucket = malloc(sizeof(node));
-        if (bucket == NULL)
+        node *n = malloc(sizeof(node));
+        if (n == NULL)
         {
             return false;
         }
 
         // Copy word into node and set node to NULL
-        strcpy(bucket->word, word);
-        bucket->next = NULL;
+        strcpy(n->word, word);
+        n->next = NULL;
 
         // Use hash func and put up to the table
-        hash(bucket->word);
+        int bucket = hash(n->word);
         
     }
 
