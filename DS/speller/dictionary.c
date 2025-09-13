@@ -32,7 +32,7 @@ bool check(const char *word)
     for (node *ptr = table[checked]; ptr != NULL; ptr = ptr->next)
     {
         // Found
-        if (strcasecmp)
+        if (strcasecmp())
     }
 
     // Not found
