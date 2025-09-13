@@ -107,7 +107,7 @@ unsigned int size(void)
 bool unload(void)
 {
     // For each table[index] hash table
-    for (int index = 0; index < N; index++)
+    for (int index = 0, nodes = WORDS_DICT; index < N; index++)
     {
         // New ptr to traverse, and trash to delete nodes
         node *ptr = table[index];
@@ -119,12 +119,19 @@ bool unload(void)
             // Set next node to next one and delete trash node
             ptr = ptr->next;
             free(trash);
+            nodes--;
 
             // Repoint trash to ptr for next node
             trash = ptr;
         }
     }
-    return true; // When finished
 
-    return false;
+    if (nodes == 0)
+    {
+        return true; // When finished
+    }
+    else
+    {
+        return false; // When something not okay
+    }
 }
