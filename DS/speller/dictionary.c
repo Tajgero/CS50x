@@ -28,7 +28,7 @@ bool check(const char *word)
     // Find hash value of a word
     int checked = hash(word);
 
-    // Traverse through linked list in 
+    // Traverse through linked list in
     for (node *ptr = table[checked]; ptr != NULL; ptr = ptr->next)
     {
 
@@ -82,7 +82,7 @@ bool load(const char *dictionary)
         int bucket = hash(n->word);
 
         // Insert node to hash table 1. Node to first element 2. Set head to new node
-        n->next = table[bucket]->next;
+        n->next = table[bucket];
         table[bucket] = n;
         free(n); // free node for another word
     }
