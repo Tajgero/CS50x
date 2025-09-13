@@ -49,7 +49,7 @@ unsigned int hash(const char *word)
     int avg = 0;
     for (int i = 0, n = strlen(word); i < n; i++)
     {
-        avg += word[i];
+        avg += toupper(word[i]);
     }
 
     int new_number = (avg * 0.6180339887) % N;
