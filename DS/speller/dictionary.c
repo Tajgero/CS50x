@@ -117,8 +117,9 @@ bool unload(void)
         while(ptr != NULL)
         {
             // Set next node in list
-            ptr = table[index]->next;
-            free(table[index]);
+            trash = ptr;
+            ptr = ptr->next;
+            free(trash);
 
             // Repoint list to ptr for next node
             table[index] = ptr;
