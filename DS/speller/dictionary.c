@@ -53,7 +53,7 @@ unsigned int hash(const char *word)
         avg += toupper(word[i]);
     }
 
-    return (int) ((avg * 0.6180339887) % N);
+    return (int) (avg * 0.6180339887) % N;
 }
 
 // Loads dictionary into memory, returning true if successful, else false
