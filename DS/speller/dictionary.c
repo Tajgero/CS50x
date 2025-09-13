@@ -36,15 +36,15 @@ unsigned int hash(const char *word)
 bool load(const char *dictionary)
 {
     // Open dictionary
-    FILE *file = fopen(dictionary, "r")
+    FILE *file = fopen(dictionary, "r");
     if (file == NULL)
     {
         return false;
     }
 
     // Read each word in dictionary until end of line
-    char c // buffer
-    char *word = []
+    char c; // buffer
+    char word[LENGTH + 1]; // word buffer
     while (fread(&c, sizeof(char), 1, file) != '\n')
     {
 
