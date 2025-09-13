@@ -45,8 +45,8 @@ bool load(const char *dictionary)
     // Read each word in dictionary
     while (fread(&c, sizeof(char), 1, file))
 
-    // TODO
-    return false;
+    // Close dictionary
+    fclose(dictionary);
 }
 
 // Returns number of words in dictionary if loaded, else 0 if not yet loaded
