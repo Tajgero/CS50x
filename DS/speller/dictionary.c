@@ -49,6 +49,9 @@ bool load(const char *dictionary)
     char c; // buffer
     char word[LENGTH + 1]; // word buffer
     int index = 0; // index to place words
+
+    fscanf(file, "%s", )
+
     while (fread(&c, sizeof(char), 1, file) != '\n')
     {
         // Add each word to table
