@@ -1,5 +1,8 @@
 while True:
-    height = int(input("Height: "))
+    try:
+        height = int(input("Height: "))
+    except:
+        continue
     if height in range(1, 9):
         break
 
