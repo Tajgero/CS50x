@@ -109,9 +109,25 @@ int main(int argc, char *argv[])
 // TODO: Complete the check function, return true if found, false if not found
 bool check(char *word)
 {
+    int index;
     node *ptr = root;
 
-    for (int i = 0; ptr->is_word != false; ptr = ptr->children)
+    // Find index value of a trie
+    for (int i = 0, n = strlen(word); i < n; i++)
+    {
+        index = tolower(word[i]) - 'a';
+
+        // Check if childrens are NULL: end of a word
+        ptr = ptr->children[index];
+        if (ptr == NULL)
+        {
+            return false;
+        }
+        else if (ptr->is_word == true)
+        {
+            return true;
+        }
+    }
     return false;
 }
 
