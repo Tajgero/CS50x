@@ -1,9 +1,9 @@
 while True:
-    height = input("Height: ")
+    height = int(input("Height: "))
     if height in range(1, 9):
         break
 
 # Range from 1 to height (inclusive)
 end = height + 1
 for i in range(1, end):
-    print(" " * end - i + "#" * i)
+    print(" " * (end - i - 1) + "#" * i)
