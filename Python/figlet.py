@@ -17,14 +17,14 @@ def check_cli():
 #     if (argv[1] != "-f" or argv[1] != "--font") and not argv[2]:
 #         exit()
 
+figlet = Figlet()
+fonts = figlet.getFonts()
+
 if not check_cli():
     print("Invalid usage")
     exit()
 
 txt = input("Text: ")
-
-figlet = Figlet()
-fonts = figlet.getFonts()
 
 try:
     if argv[2] in fonts:
