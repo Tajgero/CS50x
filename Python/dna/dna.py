@@ -23,15 +23,16 @@ def main():
         STRs = tuple(person.keys())[1:]
         for STR in STRs:
             longest = longest_match(seq, STR)
+            print(name, STR, longest)
 
             # Check database for matching profiles
-            if longest == person['STR']:
+            if longest == person[STR]:
                 print(name)
-                return
+                return name
 
-
-
-    return
+    print("No match")
+    print(database)
+    return False
 
 
 def longest_match(sequence, subsequence):
