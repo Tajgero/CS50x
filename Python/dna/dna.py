@@ -28,7 +28,7 @@ def main():
             # print(name, STR, longest, person[STR])
 
         # Check database for matching profiles
-        if any()
+        if all(check[-1] == check[-2] for _ in check):
             print(name)
             return name
 
