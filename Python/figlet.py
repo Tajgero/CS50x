@@ -10,6 +10,9 @@ def check_cli():
     else:
         return False
 
+if not check_cli():
+    print("Invalid usage")
+    exit()
 
 figlet = Figlet()
 fonts = figlet.getFonts()
