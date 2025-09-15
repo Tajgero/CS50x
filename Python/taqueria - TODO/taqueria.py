@@ -15,7 +15,7 @@ store = {
 counter = 0
 while True:
     try:
-        item = input("Item: ").strip().lower()
+        item = input("Item: ").strip().lower().title()
     except EOFError:
         sys.exit("\nLeaving...")
 
