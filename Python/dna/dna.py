@@ -11,7 +11,8 @@ def main():
     # Read database file into a variable
     with open(sys.argv[1], "r") as f:
         reader = csv.DictReader(f)
-        print(reader.fieldnames)
+        rows = [row for row in reader]
+        print(rows)
 
     # Read DNA sequence file into a variable
 
