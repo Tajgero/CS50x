@@ -21,6 +21,7 @@ def main():
     for person in database:
         name = person['name']
         STRs = tuple(person.keys())[1:]
+        check = list()
         for STR in STRs:
             longest = longest_match(seq, STR)
             print(name, STR, longest, person[STR])
