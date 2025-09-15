@@ -12,8 +12,11 @@ store = {
     "Tortilla Salad": 8.00
 }
 
-try:
-    item = input()
-except EOFError:
-    sys.exit("Leaving...")
+while True:
+    try:
+        item = input().strip().lower()
+    except EOFError:
+        sys.exit("Leaving...")
+
+    
 
