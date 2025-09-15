@@ -5,14 +5,15 @@ import sys
 def main():
 
     # Check for command-line usage
+    while len(argv) > 3:
 
     # Read database file into a variable
 
     # Read DNA sequence file into a variable
 
-    # TODO: Find longest match of each STR in DNA sequence
+    # Find longest match of each STR in DNA sequence
 
-    # TODO: Check database for matching profiles
+    # Check database for matching profiles
 
     return
 
