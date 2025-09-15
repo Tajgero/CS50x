@@ -12,11 +12,14 @@ store = {
     "Tortilla Salad": 8.00
 }
 
+counter = 0
 while True:
     try:
-        item = input().strip().lower()
+        item = input("Item: ").strip().lower()
     except EOFError:
-        sys.exit("Leaving...")
+        sys.exit("\nLeaving...")
 
-    
+    if item in store:
+        counter += store[item]
+        print(f"Total: ${round(counter, 2)}")
 
