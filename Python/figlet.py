@@ -25,11 +25,13 @@ txt = input("Text: ")
 figlet = Figlet()
 fonts = figlet.getFonts()
 
-if argv[2] in fonts:
-    figlet.setFont(font=argv[2])
-else:
-    
+try:
+    if argv[2] in fonts:
+        figlet.setFont(font=argv[2])
+    else:
+        figlet.setFont(font='slant')
+except:
+    figlet.setFont(font='slant')
 
-# print f.renderText('text to render')
-
+print(figlet.renderText(txt))
 
