@@ -28,7 +28,7 @@ def main():
             # Check database for matching profiles
             if longest == int(person[STR]):
                 print(name)
-                return name
+                # return name
 
     print("No match")
     # print(database)
