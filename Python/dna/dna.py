@@ -15,6 +15,7 @@ def main():
         print(rows)
 
     # Read DNA sequence file into a variable
+    
 
     # Find longest match of each STR in DNA sequence
 
