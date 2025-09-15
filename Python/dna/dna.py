@@ -5,10 +5,12 @@ import sys
 def main():
 
     # Check for command-line usage
-    if len(argv) > 3 or len(argv) == 1:
+    if len(sys.argv) > 3 or len(sys.argv) == 1:
         raise Exception("Wrong number of arguments")
 
     # Read database file into a variable
+    with open(sys.argv[1], "r") as f:
+        
 
     # Read DNA sequence file into a variable
 
