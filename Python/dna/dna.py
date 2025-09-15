@@ -10,9 +10,9 @@ def main():
 
     # Read database file into a variable
     with open(sys.argv[1], "r") as f:
-        database = csv.DictReader(f)
+        reader = csv.DictReader(f)
+        database = [data for data in reader]
 
-    print(database.fieldnames())
     # Read DNA sequence file into a variable
     with open(sys.argv[2], "r") as f:
         seq = f.read()
@@ -20,7 +20,7 @@ def main():
     # Find longest match of each STR in DNA sequence
     for person in database:
         name = person['name']
-        print(name)
+        
 
     # Check database for matching profiles
 
