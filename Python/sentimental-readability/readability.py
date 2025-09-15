@@ -1,4 +1,7 @@
 def compute_grade(txt):
+    W = 0
+    S = 0
+    L = 0
 
 
 text = input("Text: )
