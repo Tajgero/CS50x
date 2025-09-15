@@ -5,7 +5,8 @@ import sys
 def main():
 
     # Check for command-line usage
-    while len(argv) > 3:
+    if len(argv) > 3 or len(argv) == 1:
+        raise Exception("Wrong number of arguments")
 
     # Read database file into a variable
 
