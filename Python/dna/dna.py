@@ -17,7 +17,8 @@ def main():
         seq = f.read()
 
     # Find longest match of each STR in DNA sequence
-    
+    for person in database:
+        name = person['name']
 
     # Check database for matching profiles
 
