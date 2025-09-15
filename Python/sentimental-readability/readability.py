@@ -3,7 +3,8 @@ def compute_grade(txt):
     S = 0
     L = 0
 
-    
+    for letter in txt:
+        
 
 
 text = input("Text: )
