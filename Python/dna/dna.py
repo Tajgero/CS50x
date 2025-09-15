@@ -24,9 +24,10 @@ def main():
         check = list() # [name, STR, found_STR_n, original_STR_n]
         for STR in STRs:
             longest = longest_match(seq, STR)
-            check.append([name, STR, longest, person[STR]])
+            check.append([name, STR, longest, int(person[STR])])
             # print(name, STR, longest, person[STR])
 
+        print(check)
         # Check database for matching profiles
         if all(check[-1] == check[-2] for _ in check):
             print(name)
