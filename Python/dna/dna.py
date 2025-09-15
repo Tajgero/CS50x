@@ -27,9 +27,9 @@ def main():
             check.append([name, STR, longest, int(person[STR])])
             # print(name, STR, longest, person[STR])
 
-        print(check)
+        print(check[-1])
         # Check database for matching profiles
-        if all(check[-1] == check[-2] for _ in check):
+        if all(check[-1] == check[-2] for STR in check):
             print(name)
             return name
 
