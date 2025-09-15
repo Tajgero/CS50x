@@ -1,15 +1,35 @@
 from pyfiglet import Figlet
 from sys import argv, exit
 
-if len(argv) not in [1, 3]:
+def check_cli():
+    if len(argv) in [1]:
+        return True
+    elif len(argv) == 3:
+        if argv[1] in ["-f", "--font"]:
+            return True
+    else:
+        return False
+
+# if len(argv) not in [1, 3]:
+#     exit()
+
+# if argv[1]:
+#     if (argv[1] != "-f" or argv[1] != "--font") and not argv[2]:
+#         exit()
+
+if not check_cli():
     exit()
-if argv[1]:
-    if (argv[1] != "-f" or argv[1] != "--font") and not argv[2]:
-        exit()
 
 txt = input("Text: ")
 
-f = Figlet(font='slant')
-print f.renderText('text to render')
+figlet = Figlet()
+fonts = figlet.getFonts()
+
+if argv[2] in fonts:
+    figlet.setFont(font=argv[2])
+else:
+    
+
+# print f.renderText('text to render')
 
 
