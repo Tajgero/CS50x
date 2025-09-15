@@ -11,8 +11,7 @@ def check_cli():
         return False
 
 if not check_cli():
-    print("Invalid usage")
-    exit()
+    exit("Invalid usage")
 
 figlet = Figlet()
 fonts = figlet.getFonts()
@@ -21,8 +20,7 @@ try:
     if argv[2] in fonts:
         figlet.setFont(font=argv[2])
     else:
-        print("Invalid usage")
-        exit()
+        exit("Invalid usage")
 except IndexError:
     figlet.setFont(font='slant')
 
