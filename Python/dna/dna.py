@@ -23,7 +23,7 @@ def main():
         STRs = tuple(person.keys())[1:]
         for STR in STRs:
             longest = longest_match(seq, STR)
-            # print(name, STR, longest, person[STR])
+            print(name, STR, longest, person[STR])
 
             # Check database for matching profiles
             if longest == int(person[STR]):
