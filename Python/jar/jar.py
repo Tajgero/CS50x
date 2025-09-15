@@ -6,7 +6,7 @@ class Jar:
         self.cookies = 0
 
     def __str__(self):
-        return f"{🍪 * self.cookies}"
+        return f"{"@" * self.cookies}"
 
     def deposit(self, n):
         if self.cookies > self.capacity:
