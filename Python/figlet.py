@@ -18,6 +18,7 @@ def check_cli():
 #         exit()
 
 if not check_cli():
+    print("Invalid usage")
     exit()
 
 txt = input("Text: ")
@@ -29,7 +30,8 @@ try:
     if argv[2] in fonts:
         figlet.setFont(font=argv[2])
     else:
-        figlet.setFont(font='slant')
+        print("Invalid usage")
+        exit()
 except:
     figlet.setFont(font='slant')
 
