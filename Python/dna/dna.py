@@ -20,8 +20,10 @@ def main():
     # Find longest match of each STR in DNA sequence
     for person in database:
         name = person['name']
-        person['']
-        longest = longest_match(seq, )
+        STRs = tuple(person.keys())[1:]
+        for STR in STRs:
+            longest = longest_match(seq, STR)
+            print(name, STR, longest)
 
 
     # Check database for matching profiles
