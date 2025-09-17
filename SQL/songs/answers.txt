@@ -1,1 +1,2 @@
-I don't listen to spotify
+I don't listen to spotify BUT I would consider taking statistics about songs that listener has and then I would query with those
+I would propose to not do it
